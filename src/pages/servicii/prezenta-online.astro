@@ -1,0 +1,223 @@
+---
+import { Section } from 'astro-boilerplate-components';
+
+import CollaborationSteps from '@/partials/CollaborationSteps.astro';
+import { CTA } from '@/partials/CTA';
+import Base from '@/templates/Base.astro';
+import { iconSources } from '@/utils/icons';
+
+const pricing = [
+  {
+    category: 'Realizare website-uri',
+    services: [
+      ['Landing Page', '350 lei'],
+      ['Website de prezentare – 1–3 pagini', '600 lei'],
+      ['Website de prezentare – 4–5 pagini', '900 lei'],
+      ['Meniu digital cu cod QR', '200 lei'],
+      ['Catalog digital de produse', 'De la 300 lei'],
+    ],
+  },
+  {
+    category: 'Vizibilitate și comunicare online',
+    services: [
+      ['Configurare și optimizare Google Business Profile', '150 lei'],
+      ['Configurare Facebook și Instagram Business', '150 lei'],
+      ['Configurare WhatsApp Business', '75 lei'],
+      ['Configurare adresă de e-mail profesională', '50 lei'],
+    ],
+  },
+  {
+    category: 'Administrare și suport',
+    services: [
+      ['Actualizare și modernizare website existent', 'De la 100 lei'],
+      ['Administrare și mentenanță website', 'De la 75 lei/lună'],
+    ],
+  },
+];
+
+const head = {
+  title: 'Realizare website și prezență online în Hunedoara și Alba | Localevo',
+  description:
+    'Website-uri de prezentare, profiluri Google Business și soluții de comunicare online pentru afacerile mici din județele Hunedoara și Alba.',
+};
+
+const toolRows = [
+  [
+    {
+      name: 'ThemeWagon',
+      href: 'https://themewagon.com/',
+      logo: 'themewagon-logo.webp',
+      description: 'Teme și șabloane pentru realizarea website-urilor de prezentare.',
+    },
+    {
+      name: 'GitHub',
+      href: 'https://github.com/',
+      logo: 'github-logo.svg',
+      description: 'Gestionarea codului și a actualizărilor website-ului.',
+    },
+    {
+      name: 'Cloudflare',
+      href: 'https://www.cloudflare.com/',
+      logo: 'cloudflare-mark-logo.svg',
+      description: 'Îmbunătățirea securității și performanței website-ului.',
+    },
+  ],
+  [
+    {
+      name: 'ChatGPT',
+      href: 'https://chatgpt.com/',
+      logo: 'chatgpt-logo.svg',
+      description: 'Asistență în dezvoltarea website-urilor și redactarea conținutului.',
+    },
+    {
+      name: 'Google Business Profile',
+      href: 'https://www.google.com/business/',
+      logo: 'google-business-profile-logo.svg',
+      description: 'Creșterea vizibilității afacerii în Google și Google Maps.',
+    },
+    {
+      name: 'Google Search Console',
+      href: 'https://search.google.com/search-console/',
+      logo: 'google-search-console-logo.webp',
+      description: 'Monitorizarea vizibilității website-ului în rezultatele căutărilor Google.',
+    },
+  ],
+];
+
+const benefits = [
+  {
+    icon: 'online-vizibilitate',
+    title: 'Vizibilitate locală',
+    description: 'Prezență în căutările Google și Google Maps.',
+  },
+  {
+    icon: 'success-transparenta',
+    title: 'Informații accesibile',
+    description: 'Servicii, tarife, program și date de contact disponibile online.',
+  },
+  {
+    icon: 'service-prezenta-online',
+    title: 'Imagine profesională',
+    description: 'O prezentare digitală coerentă cu identitatea afacerii.',
+  },
+  {
+    icon: 'success-comunicare',
+    title: 'Comunicare simplificată',
+    description: 'Contact direct, solicitări de informații și rezervări online.',
+  },
+];
+---
+
+<Base head={head}>
+  <main lang="ro">
+    <Section>
+      <div class="grid items-center gap-y-10 md:grid-cols-[1.25fr_1fr] md:gap-x-10 lg:gap-x-24">
+        <div>
+          <h1 class="text-3xl font-bold">Prezență online</h1>
+          <div class="mt-6 space-y-4 text-xl leading-9">
+            <p>
+              Realizăm <span class="font-semibold">website-uri de prezentare</span>, configurăm și optimizăm profiluri <span class="font-semibold">Google Business</span> și integrăm canale de comunicare cu clienții, prin soluții adaptate nevoilor și bugetului afacerilor mici din județele Hunedoara și Alba.
+            </p>
+            <p>
+              Punem accent pe accesibilitatea informațiilor, <span class="font-semibold">vizibilitatea în căutările locale</span> și <span class="font-semibold">simplificarea interacțiunii</span> dintre afacerea ta și clienți.
+            </p>
+          </div>
+          <div class="mt-3 flex justify-start">
+            <a
+              href="#contact"
+              class="group flex shrink-0 cursor-pointer justify-end self-center rounded-full bg-slate-800 p-2 focus-within:ring-2 focus-within:ring-[#FF751F]/50 hover:ring-2 hover:ring-[#FF751F]/50 focus-visible:outline-none min-[360px]:px-4"
+            >
+              <span class="whitespace-nowrap rounded-full bg-gradient-to-br from-[#FF751F] to-[#FF9852] px-2 py-1 text-xs font-medium text-slate-900 group-hover:from-[#F46A1B] group-hover:to-[#FF893D] group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[#FF9852] min-[360px]:px-3 min-[360px]:text-sm">
+                Hai să discutăm!
+              </span>
+            </a>
+          </div>
+        </div>
+        <ul class="space-y-[1.7rem]" aria-label="Beneficii">
+          {benefits.map(({ icon, title, description }) => (
+            <li class="flex items-center gap-4">
+              <img
+                class="h-[3.4rem] w-[3.4rem] shrink-0 lg:h-[4.25rem] lg:w-[4.25rem]"
+                src={`/assets/images/${icon}.webp`}
+                srcset={iconSources(icon)}
+                sizes="(min-width: 1024px) 68px, 54px"
+                width="256"
+                height="256"
+                alt=""
+              />
+              <div>
+                <h2 class="text-xl font-semibold text-white">{title}</h2>
+                <p class="mt-1 text-gray-300">{description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
+    <Section>
+      <h2 slot="title" class="text-white">Instrumente digitale pentru prezența online</h2>
+      <table class="mx-auto w-full max-w-[860px] table-fixed border-collapse">
+        <tbody>
+          {toolRows.map((row) => (
+            <tr class="h-56">
+              {row.map(({ name, href, logo, description }) => (
+                <td class="border-2 border-slate-700 p-3">
+                  <div class="flex min-h-[198px] flex-col gap-2 text-center md:justify-center">
+                    <a href={href} target="_blank" rel="noopener noreferrer">
+                      <img
+                        class="mx-auto h-[min(6rem,calc(24vw-1rem))] object-contain px-[14%] [color-scheme:dark]"
+                        src={`/assets/images/${logo}`}
+                        loading="lazy"
+                        alt={name}
+                        width="260"
+                        height="224"
+                      />
+                    </a>
+                    <p class="text-[13px] font-normal leading-[1.35] text-gray-300 [overflow-wrap:anywhere] md:min-h-[2.7em]">
+                      {description}
+                    </p>
+                  </div>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Section>
+    <Section>
+      <h2 slot="title" class="text-white">Servicii și tarife</h2>
+      <div class="mx-auto max-w-[860px]">
+        <p class="mb-8 text-lg text-gray-300">
+          Alege serviciile potrivite afacerii tale, în funcție de nevoi și buget.
+        </p>
+        <div class="space-y-7">
+          {pricing.map(({ category, services }) => (
+            <div>
+              <h3 class="mb-1 text-xl font-semibold text-[#FF751F]">{category}</h3>
+              <dl class="divide-y divide-slate-700 text-sm text-gray-300 sm:text-base">
+                {services.map(([service, price]) => (
+                  <div class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 py-2 [overflow-wrap:anywhere]">
+                    <dt>{service}</dt>
+                    <dd class="text-right font-semibold text-white">{price}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+        <p class="mt-5 text-sm text-gray-400">
+          Tarifele nu includ costurile externe pentru domenii, găzduire, licențe sau abonamente la servicii terțe.
+        </p>
+      </div>
+    </Section>
+    <CollaborationSteps
+      descriptions={[
+        'Înțelegem specificul afacerii tale, identificăm nevoile și stabilim ce servicii îți sunt utile.',
+        'Stabilim structura, conținutul, funcționalitățile, costurile și termenul de realizare.',
+        'Realizăm soluțiile convenite și îți prezentăm rezultatul înainte de publicare.',
+        'Îți explicăm cum să utilizezi soluțiile implementate și îți oferim suport ulterior, în funcție de necesități.',
+      ]}
+    />
+    <CTA />
+  </main>
+</Base>

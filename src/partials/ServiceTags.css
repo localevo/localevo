@@ -1,0 +1,6 @@
+/* Keep the existing backgrounds and hue. Only the seven low-contrast labels use these pairs. */
+.service-tags .text-fuchsia-900 { color: #641768; }
+.service-tags .text-sky-900 { color: #0c476a; }
+.service-tags .text-violet-900 { color: #411980; }
+.service-tags .text-indigo-900 { color: #272466; }
+.service-tags .text-rose-900 { color: #690f2a; }

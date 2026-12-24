@@ -1,0 +1,82 @@
+---
+import { Section } from 'astro-boilerplate-components';
+
+interface Props {
+  descriptions: [string, string, string, string];
+}
+
+const { descriptions } = Astro.props;
+const titles = ['Discutăm', 'Planificăm', 'Implementăm', 'Oferim suport'];
+---
+
+<Section>
+  <h2 slot="title" class="text-white">Cum colaborăm</h2>
+  <ol class="grid md:grid-cols-4">
+    {titles.map((title, index) => (
+      <li
+        class="relative grid grid-cols-[3rem_1fr] gap-x-3 pb-7 last:pb-0 md:block md:px-3 md:pb-0 md:text-center"
+        style={`--step-delay: ${index * 2}s`}
+      >
+        <span class="block text-center text-3xl font-semibold leading-9 text-[#FF751F]" aria-hidden="true">
+          {String(index + 1).padStart(2, '0')}.
+        </span>
+        <div>
+          <h3 class="text-xl font-semibold leading-9 text-white md:mt-3">{title}</h3>
+          <p class="mt-1 text-gray-300">{descriptions[index]}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</Section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    li > span {
+      animation: number-pulse 8s ease-in-out var(--step-delay) infinite;
+    }
+
+    li h3 {
+      animation: title-highlight 8s ease-in-out var(--step-delay) infinite;
+    }
+  }
+
+  @keyframes number-pulse {
+    0%, 25%, 100% {
+      color: #ff751f;
+      text-shadow: 0 0 12px rgb(255 117 31 / 0%);
+    }
+    12.5% {
+      color: white;
+      text-shadow: 0 0 12px rgb(255 117 31 / 45%);
+    }
+  }
+
+  @keyframes title-highlight {
+    0%, 25%, 100% {
+      color: white;
+    }
+    12.5% {
+      color: #ff751f;
+    }
+  }
+
+  li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 2.5rem;
+    bottom: 0.25rem;
+    left: 1.5rem;
+    width: 1px;
+    @apply bg-slate-700;
+  }
+
+  @screen md {
+    li:not(:last-child)::after {
+      top: 1.125rem;
+      bottom: auto;
+      left: calc(50% + 2rem);
+      width: calc(100% - 4rem);
+      height: 1px;
+    }
+  }
+</style>

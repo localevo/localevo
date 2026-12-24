@@ -1,0 +1,37 @@
+---
+import { Section } from 'astro-boilerplate-components';
+
+import Base from './Base.astro';
+
+const { title, description } = Astro.props.frontmatter;
+---
+
+<Base head={{ title, description }}>
+  <main>
+    <Section>
+      <article class="legal prose prose-invert mx-auto max-w-3xl text-gray-100 prose-h1:text-3xl prose-h2:text-xl prose-a:text-cyan-400 sm:prose-h2:text-2xl">
+        <slot />
+      </article>
+    </Section>
+  </main>
+</Base>
+
+<style>
+  .legal {
+    overflow-wrap: anywhere;
+  }
+  .legal :global(table) {
+    width: 100%;
+    table-layout: fixed;
+    color: inherit;
+  }
+  .legal :global(th), .legal :global(td) {
+    border: 1px solid #475569;
+    padding: clamp(0.5rem, 2vw, 1rem);
+    vertical-align: top;
+    text-align: left;
+  }
+  .legal :global(th) {
+    background: #1e293b;
+  }
+</style>

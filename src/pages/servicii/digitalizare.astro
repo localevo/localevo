@@ -1,0 +1,225 @@
+---
+import { Section } from 'astro-boilerplate-components';
+
+import CollaborationSteps from '@/partials/CollaborationSteps.astro';
+import { CTA } from '@/partials/CTA';
+import Base from '@/templates/Base.astro';
+import { iconSources } from '@/utils/icons';
+
+const head = {
+  title: 'Digitalizare și automatizare pentru afaceri în Hunedoara și Alba | Localevo',
+  description:
+    'Soluții de digitalizare pentru afaceri mici din Hunedoara și Alba: programări online, automatizarea sarcinilor și implementarea aplicațiilor digitale.',
+};
+
+const toolRows = [
+  [
+    {
+      name: 'Setmore',
+      href: 'https://www.setmore.com/',
+      logo: 'setmore-logo-white.svg',
+      description: 'Digitalizarea programărilor și notificarea automată a clienților.',
+    },
+    {
+      name: 'Oblio',
+      href: 'https://www.oblio.eu/',
+      logo: 'oblio-logo-white.webp',
+      description: 'Digitalizarea facturării și a documentelor comerciale.',
+    },
+    {
+      name: 'Make',
+      href: 'https://www.make.com/',
+      logo: 'make-logo.webp',
+      description: 'Integrarea aplicațiilor și automatizarea sarcinilor repetitive.',
+    },
+  ],
+  [
+    {
+      name: 'AppSheet',
+      href: 'https://about.appsheet.com/',
+      logo: 'appsheet-logo.webp',
+      description: 'Dezvoltarea aplicațiilor interne fără programare.',
+    },
+    {
+      name: 'Smallpdf',
+      href: 'https://smallpdf.com/',
+      logo: 'smallpdf-logo.webp',
+      description: 'Conversia, editarea și gestionarea documentelor PDF.',
+    },
+    {
+      name: 'Jotform',
+      href: 'https://www.jotform.com/',
+      logo: 'jotform-logo.png',
+      description: 'Digitalizarea formularelor, solicitărilor și comenzilor prin fluxuri automatizate.',
+    },
+  ],
+];
+
+const pricing = [
+  {
+    category: 'Implementare aplicații digitale',
+    services: [
+      ['Configurare sistem de programări online', '150 lei'],
+      ['Configurare aplicație de facturare și RO e-Factura', '150 lei'],
+      ['Realizare formular digital interactiv', 'De la 75 lei'],
+      ['Realizare formular digital de comenzi', 'De la 100 lei'],
+      ['Realizare aplicație internă simplă, fără programare', 'De la 300 lei'],
+    ],
+  },
+  {
+    category: 'Automatizare și integrare',
+    services: [
+      ['Configurare notificări și confirmări automate', 'De la 75 lei'],
+      ['Integrare între două aplicații digitale', 'De la 150 lei'],
+      ['Automatizare sarcini repetitive', 'De la 150 lei'],
+    ],
+  },
+  {
+    category: 'Documente digitale și suport',
+    services: [
+      ['Transformare document PDF în formular completabil', 'De la 50 lei'],
+      ['Suport tehnic și instruire în utilizarea aplicațiilor', '75 lei/oră'],
+    ],
+  },
+];
+
+const benefits = [
+  {
+    icon: 'success-implementare',
+    title: 'Economie de timp',
+    description: 'Reducerea timpului alocat sarcinilor repetitive.',
+  },
+  {
+    icon: 'digitalizare-roti',
+    title: 'Automatizarea activităților',
+    description: 'Simplificarea operațiunilor manuale de zi cu zi.',
+  },
+  {
+    icon: 'service-organizare',
+    title: 'Acces la informații',
+    description: 'Documente și date disponibile într-un singur loc.',
+  },
+  {
+    icon: 'digitalizare-document',
+    title: 'Reducerea erorilor',
+    description: 'Mai puține greșeli generate de introducerea manuală a datelor.',
+  },
+];
+---
+
+<Base head={head}>
+  <main lang="ro">
+    <Section>
+      <div class="grid items-center gap-y-10 md:grid-cols-[1.25fr_1fr] md:gap-x-10 lg:gap-x-24">
+        <div>
+          <h1 class="text-3xl font-bold">Digitalizare</h1>
+          <div class="mt-6 space-y-4 text-xl leading-9">
+            <p>
+              Te ajutăm să reduci timpul alocat sarcinilor repetitive prin <span class="font-semibold">digitalizarea activităților administrative</span>, utilizarea aplicațiilor potrivite și automatizarea operațiunilor de zi cu zi.
+            </p>
+            <p>
+              Implementăm soluții adaptate afacerilor mici din județele Hunedoara și Alba, pentru <span class="font-semibold">gestionarea programărilor, documentelor și informațiilor</span>, fără a complica modul în care lucrezi.
+            </p>
+          </div>
+          <div class="mt-3 flex justify-start">
+            <a
+              href="#contact"
+              class="group flex shrink-0 cursor-pointer justify-end self-center rounded-full bg-slate-800 p-2 focus-within:ring-2 focus-within:ring-[#FF751F]/50 hover:ring-2 hover:ring-[#FF751F]/50 focus-visible:outline-none min-[360px]:px-4"
+            >
+              <span class="whitespace-nowrap rounded-full bg-gradient-to-br from-[#FF751F] to-[#FF9852] px-2 py-1 text-xs font-medium text-slate-900 group-hover:from-[#F46A1B] group-hover:to-[#FF893D] group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[#FF9852] min-[360px]:px-3 min-[360px]:text-sm">
+                Hai să discutăm!
+              </span>
+            </a>
+          </div>
+        </div>
+        <ul class="space-y-[1.7rem]" aria-label="Beneficii">
+          {benefits.map(({ icon, title, description }) => (
+            <li class="flex items-center gap-4">
+              <img
+                class="h-[3.4rem] w-[3.4rem] shrink-0 lg:h-[4.25rem] lg:w-[4.25rem]"
+                src={`/assets/images/${icon}.webp`}
+                srcset={iconSources(icon)}
+                sizes="(min-width: 1024px) 68px, 54px"
+                width="256"
+                height="256"
+                alt=""
+              />
+              <div>
+                <h2 class="text-xl font-semibold text-white">{title}</h2>
+                <p class="mt-1 text-gray-300">{description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
+    <Section>
+      <h2 slot="title" class="text-white">Instrumente digitale pentru digitalizare</h2>
+      <table class="mx-auto w-full max-w-[860px] table-fixed border-collapse">
+        <tbody>
+          {toolRows.map((row) => (
+            <tr class="h-56">
+              {row.map(({ name, href, logo, description }) => (
+                <td class="border-2 border-slate-700 p-3">
+                  <div class="flex min-h-[198px] flex-col gap-2 text-center md:justify-center">
+                    <a href={href} target="_blank" rel="noopener noreferrer">
+                      <img
+                        class="mx-auto h-[min(6rem,calc(24vw-1rem))] object-contain px-[14%] [color-scheme:dark]"
+                        src={`/assets/images/${logo}`}
+                        loading="lazy"
+                        alt={name}
+                        width="260"
+                        height="224"
+                      />
+                    </a>
+                    <p class="text-[13px] font-normal leading-[1.35] text-gray-300 [overflow-wrap:anywhere] md:min-h-[2.7em]">
+                      {description}
+                    </p>
+                  </div>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Section>
+    <Section>
+      <h2 slot="title" class="text-white">Servicii și tarife</h2>
+      <div class="mx-auto max-w-[860px]">
+        <p class="mb-8 text-lg text-gray-300">
+          Alege soluțiile digitale care simplifică activitatea afacerii tale, în funcție de nevoi și buget.
+        </p>
+        <div class="space-y-7">
+          {pricing.map(({ category, services }) => (
+            <div>
+              <h3 class="mb-1 text-xl font-semibold text-[#FF751F]">{category}</h3>
+              <dl class="divide-y divide-slate-700 text-sm text-gray-300 sm:text-base">
+                {services.map(([service, price]) => (
+                  <div class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 py-2 [overflow-wrap:anywhere]">
+                    <dt>{service}</dt>
+                    <dd class="text-right font-semibold text-white">{price}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+        <p class="mt-5 text-sm text-gray-400">
+          Tarifele sunt valabile pentru configurări standard și nu includ costurile licențelor sau abonamentelor la servicii terțe. Costurile implementărilor complexe se stabilesc în funcție de cerințele proiectului.
+        </p>
+        <p class="mt-2 text-sm text-gray-400">
+          Configurarea aplicațiilor de facturare presupune exclusiv asistență tehnică, fără consultanță fiscală sau contabilă.
+        </p>
+      </div>
+    </Section>
+    <CollaborationSteps
+      descriptions={[
+        'Analizăm modul în care lucrezi și identificăm activitățile repetitive care pot fi simplificate prin digitalizare.',
+        'Selectăm aplicațiile potrivite și stabilim funcționalitățile, costurile și etapele de implementare.',
+        'Configurăm aplicațiile, realizăm integrările necesare și testăm soluțiile în raport cu activitatea afacerii tale.',
+        'Îți explicăm cum să utilizezi instrumentele implementate și oferim asistență pentru adaptarea acestora la nevoile afacerii.',
+      ]}
+    />
+    <CTA />
+  </main>
+</Base>

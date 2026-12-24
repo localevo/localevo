@@ -1,0 +1,14 @@
+{
+  "origin": "https://localevo.ro",
+  "services": {
+    "/servicii/prezenta-online/": "Prezență online",
+    "/servicii/marketing/": "Marketing",
+    "/servicii/digitalizare/": "Digitalizare",
+    "/servicii/organizare/": "Organizare"
+  },
+  "about": "/despre-noi/",
+  "policies": [
+    "/politica-confidentialitate/",
+    "/politica-de-cookies/"
+  ]
+}

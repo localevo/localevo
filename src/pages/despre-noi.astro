@@ -1,0 +1,45 @@
+---
+import { Section } from 'astro-boilerplate-components';
+import { existsSync } from 'node:fs';
+
+import { CTA } from '@/partials/CTA';
+import Base from '@/templates/Base.astro';
+
+const head = {
+  title: 'Despre Localevo – Sprijin pentru afacerile locale din Hunedoara și Alba',
+  description:
+    'Descoperă Localevo, un proiect dezvoltat în Petroșani pentru a sprijini afacerile mici din Hunedoara și Alba prin soluții practice și accesibile.',
+};
+
+const photo = '/assets/images/despre-noi.webp';
+const hasPhoto = existsSync(`public${photo}`);
+---
+
+<Base head={head}>
+  <main lang="ro">
+    <Section>
+      <div class="grid items-center gap-y-10 md:grid-cols-[1.25fr_1fr] md:gap-x-10 lg:gap-x-24">
+        <div>
+          <h1 class="text-3xl font-bold">Despre noi</h1>
+          <div class="mt-6 space-y-4 text-xl leading-9">
+            <p>
+              Localevo este un proiect dezvoltat în Petroșani, Valea Jiului, din dorința de a sprijini afacerile mici din județele Hunedoara și Alba.
+            </p>
+            <p>
+              Credem că dezvoltarea unei afaceri locale nu trebuie să presupună investiții mari sau soluții complicate. De aceea, ne concentrăm pe servicii practice și accesibile de <span class="font-semibold">prezență online, marketing, digitalizare și organizare</span>.
+            </p>
+            <p>
+              Ne dorim să construim colaborări bazate pe <span class="font-semibold">comunicare directă, transparență și înțelegerea nevoilor fiecărei afaceri</span>, oferind sprijin atât în implementarea soluțiilor, cât și în utilizarea lor ulterioară.
+            </p>
+          </div>
+        </div>
+        <div class="mx-auto aspect-[4/5] w-full max-w-[320px] overflow-hidden rounded-md">
+          {hasPhoto && (
+            <img src={photo} alt="Portret personal" width="320" height="400" class="h-full w-full object-cover" />
+          )}
+        </div>
+      </div>
+    </Section>
+    <CTA />
+  </main>
+</Base>

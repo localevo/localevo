@@ -1,0 +1,226 @@
+---
+import { Section } from 'astro-boilerplate-components';
+
+import CollaborationSteps from '@/partials/CollaborationSteps.astro';
+import { CTA } from '@/partials/CTA';
+import Base from '@/templates/Base.astro';
+import { iconSources } from '@/utils/icons';
+
+const head = {
+  title: 'Organizare și eficientizare pentru afaceri în Hunedoara și Alba | Localevo',
+  description:
+    'Soluții de organizare pentru afaceri mici din Hunedoara și Alba: planificarea activităților, gestionarea documentelor și eficientizarea proceselor de lucru.',
+};
+
+const toolRows = [
+  [
+    {
+      name: 'Trello',
+      href: 'https://trello.com/',
+      logo: 'trello-logo-dark.svg',
+      description: 'Organizarea sarcinilor și monitorizarea proiectelor.',
+    },
+    {
+      name: 'Notion',
+      href: 'https://www.notion.com/',
+      logo: 'notion-logo.webp',
+      description: 'Structurarea informațiilor și a procedurilor interne.',
+    },
+    {
+      name: 'Google Drive',
+      href: 'https://drive.google.com/',
+      logo: 'google-drive-logo.webp',
+      description: 'Centralizarea și organizarea documentelor.',
+    },
+  ],
+  [
+    {
+      name: 'Google Sheets',
+      href: 'https://sheets.google.com/',
+      logo: 'google-sheets-logo.webp',
+      description: 'Realizarea evidențelor și monitorizarea activităților.',
+    },
+    {
+      name: 'Google Calendar',
+      href: 'https://calendar.google.com/',
+      logo: 'google-calendar-logo.webp',
+      description: 'Planificarea activităților, întâlnirilor și termenelor.',
+    },
+    {
+      name: 'Google Forms',
+      href: 'https://forms.google.com/',
+      logo: 'google-forms-logo.webp',
+      description: 'Colectarea structurată a informațiilor.',
+    },
+  ],
+];
+
+const pricing = [
+  {
+    category: 'Planificare și gestionarea activităților',
+    services: [
+      ['Implementare sistem de planificare a activităților', '100 lei'],
+      ['Implementare sistem de gestionare a sarcinilor', '150 lei'],
+      ['Realizare fișe de lucru și liste de verificare', 'De la 50 lei'],
+      ['Structurare fluxuri de lucru și proceduri interne', 'De la 150 lei'],
+    ],
+  },
+  {
+    category: 'Organizare administrativă și documentară',
+    services: [
+      ['Organizare și structurare arhivă digitală', 'De la 100 lei'],
+      ['Realizare evidență clienți și furnizori', '100 lei'],
+      ['Realizare evidență produse și stocuri', 'De la 150 lei'],
+      ['Realizare evidență încasări și cheltuieli', '100 lei'],
+      ['Realizare șabloane pentru documente administrative', 'De la 50 lei'],
+    ],
+  },
+  {
+    category: 'Colaborare cu expert contabil',
+    services: [
+      ['Servicii de contabilitate', 'La cerere'],
+      ['Consultanță financiar-contabilă', 'La cerere'],
+    ],
+  },
+];
+
+const benefits = [
+  {
+    icon: 'organizare-calendar',
+    title: 'Planificare eficientă',
+    description: 'Activități, termene și priorități clar stabilite.',
+  },
+  {
+    icon: 'service-organizare',
+    title: 'Informații organizate',
+    description: 'Documente și informații structurate și ușor de găsit.',
+  },
+  {
+    icon: 'organizare-flux',
+    title: 'Procese simplificate',
+    description: 'Modalități de lucru clare, adaptate activității afacerii.',
+  },
+  {
+    icon: 'organizare-clipboard',
+    title: 'Control administrativ',
+    description: 'O imagine mai clară asupra sarcinilor și responsabilităților.',
+  },
+];
+---
+
+<Base head={head}>
+  <main lang="ro">
+    <Section>
+      <div class="grid items-center gap-y-10 md:grid-cols-[1.25fr_1fr] md:gap-x-10 lg:gap-x-24">
+        <div>
+          <h1 class="text-3xl font-bold">Organizare</h1>
+          <div class="mt-6 space-y-4 text-xl leading-9">
+            <p>
+              Te ajutăm să îți organizezi mai eficient afacerea prin <span class="font-semibold">planificarea activităților, structurarea informațiilor și simplificarea fluxurilor de lucru</span>.
+            </p>
+            <p>
+              Dezvoltăm soluții adaptate afacerilor mici din județele Hunedoara și Alba, pentru o mai bună <span class="font-semibold">gestionare a timpului, documentelor și responsabilităților</span>, astfel încât să te poți concentra mai mult pe activitatea propriu-zisă a afacerii.
+            </p>
+          </div>
+          <div class="mt-3 flex justify-start">
+            <a
+              href="#contact"
+              class="group flex shrink-0 cursor-pointer justify-end self-center rounded-full bg-slate-800 p-2 focus-within:ring-2 focus-within:ring-[#FF751F]/50 hover:ring-2 hover:ring-[#FF751F]/50 focus-visible:outline-none min-[360px]:px-4"
+            >
+              <span class="whitespace-nowrap rounded-full bg-gradient-to-br from-[#FF751F] to-[#FF9852] px-2 py-1 text-xs font-medium text-slate-900 group-hover:from-[#F46A1B] group-hover:to-[#FF893D] group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[#FF9852] min-[360px]:px-3 min-[360px]:text-sm">
+                Hai să discutăm!
+              </span>
+            </a>
+          </div>
+        </div>
+        <ul class="space-y-[1.7rem]" aria-label="Beneficii">
+          {benefits.map(({ icon, title, description }) => (
+            <li class="flex items-center gap-4">
+              <img
+                class="h-[3.4rem] w-[3.4rem] shrink-0 lg:h-[4.25rem] lg:w-[4.25rem]"
+                src={`/assets/images/${icon}.webp`}
+                srcset={iconSources(icon)}
+                sizes="(min-width: 1024px) 68px, 54px"
+                width="256"
+                height="256"
+                alt=""
+              />
+              <div>
+                <h2 class="text-xl font-semibold text-white">{title}</h2>
+                <p class="mt-1 text-gray-300">{description}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
+    <Section>
+      <h2 slot="title" class="text-white">Instrumente digitale pentru organizare</h2>
+      <table class="mx-auto w-full max-w-[860px] table-fixed border-collapse">
+        <tbody>
+          {toolRows.map((row) => (
+            <tr class="h-56">
+              {row.map(({ name, href, logo, description }) => (
+                <td class="border-2 border-slate-700 p-3">
+                  <div class="flex min-h-[198px] flex-col gap-2 text-center md:justify-center">
+                    <a href={href} target="_blank" rel="noopener noreferrer">
+                      <img
+                        class="mx-auto h-[min(6rem,calc(24vw-1rem))] object-contain px-[14%] [color-scheme:dark]"
+                        src={`/assets/images/${logo}`}
+                        loading="lazy"
+                        alt={name}
+                        width="260"
+                        height="224"
+                      />
+                    </a>
+                    <p class="text-[13px] font-normal leading-[1.35] text-gray-300 [overflow-wrap:anywhere] md:min-h-[2.7em]">
+                      {description}
+                    </p>
+                  </div>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Section>
+    <Section>
+      <h2 slot="title" class="text-white">Servicii și tarife</h2>
+      <div class="mx-auto max-w-[860px]">
+        <p class="mb-8 text-lg text-gray-300">
+          Alege soluțiile de organizare potrivite activității tale, în funcție de nevoile și bugetul afacerii.
+        </p>
+        <div class="space-y-7">
+          {pricing.map(({ category, services }) => (
+            <div>
+              <h3 class="mb-1 text-xl font-semibold text-[#FF751F]">{category}</h3>
+              <dl class="divide-y divide-slate-700 text-sm text-gray-300 sm:text-base">
+                {services.map(([service, price]) => (
+                  <div class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 py-2 [overflow-wrap:anywhere]">
+                    <dt>{service}</dt>
+                    <dd class="text-right font-semibold text-white">{price}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+        <p class="mt-5 text-sm text-gray-400">
+          Tarifele nu includ costurile licențelor sau abonamentelor la servicii terțe. Evidențele administrative realizate nu înlocuiesc contabilitatea oficială a afacerii.
+        </p>
+        <p class="mt-2 text-sm text-gray-400">
+          Serviciile financiar-contabile pot fi accesate prin colaborarea cu un expert contabil autorizat. Condițiile și tarifele sunt stabilite direct cu specialistul.
+        </p>
+      </div>
+    </Section>
+    <CollaborationSteps
+      descriptions={[
+        'Înțelegem modul în care îți desfășori activitatea și identificăm aspectele administrative și organizatorice care pot fi îmbunătățite.',
+        'Stabilim împreună prioritățile, metodele de organizare, instrumentele necesare și costurile de implementare.',
+        'Structurăm informațiile, organizăm documentele și dezvoltăm metode de lucru adaptate activității afacerii tale.',
+        'Te sprijinim în utilizarea și adaptarea soluțiilor implementate și facilităm, la nevoie, colaborarea cu un expert contabil.',
+      ]}
+    />
+    <CTA />
+  </main>
+</Base>

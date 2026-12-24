@@ -1,0 +1,22 @@
+---
+import { Section } from 'astro-boilerplate-components';
+
+import Base from '@/templates/Base.astro';
+
+const head = {
+  title: 'Pagina nu a fost găsită | Localevo',
+  description: 'Pagina pe care încerci să o accesezi nu există sau a fost mutată.',
+};
+---
+
+<Base head={head} errorPage>
+  <main>
+    <Section>
+      <div class="py-16 text-center">
+        <h1 class="text-3xl font-bold">Pagina nu a fost găsită</h1>
+        <p class="mt-6 text-xl">{head.description}</p>
+        <a href="/" class="mt-8 inline-block rounded-full bg-gradient-to-br from-[#FF751F] to-[#FF9852] px-5 py-3 font-semibold text-slate-900 focus-visible:outline-offset-4">Înapoi la pagina principală</a>
+      </div>
+    </Section>
+  </main>
+</Base>

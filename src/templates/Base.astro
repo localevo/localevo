@@ -1,0 +1,74 @@
+---
+import { Footer } from '@/partials/Footer';
+import { Navbar } from '@/partials/Navbar';
+import { AppConfig as site, indexedPages } from '@/utils/AppConfig';
+import { schema } from '@/utils/schema';
+
+export interface Props {
+  errorPage?: boolean;
+  head: {
+    title: string;
+    description: string;
+  };
+}
+
+const {
+  head: { title, description },
+  errorPage = false,
+} = Astro.props as Props;
+const path = errorPage ? '/404.html' : Astro.url.pathname;
+const url = site.origin + path;
+const image = site.origin + site.image;
+const robots = indexedPages.includes(path) ? 'index,follow' : 'noindex,follow';
+---
+
+<html lang={site.language}>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+    <title>{title}</title>
+    <meta name='description' content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.imageAlt} />
+    <meta property="og:site_name" content={site.siteName} />
+    <meta property="og:locale" content={site.locale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={site.imageAlt} />
+    {!errorPage && (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(schema(path, title, description)).replace(/</g, '\\u003c')} />
+    )}
+    <link rel='icon' type='image/svg+xml' href='/favicon.svg' />
+  </head>
+  <body class='bg-slate-900 text-gray-100'>
+    <Navbar />
+
+    <slot></slot>
+
+    <Footer />
+
+    {indexedPages.includes(path) && path !== site.about && <script is:inline>
+      document.querySelector('a[href="#contact"]')?.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const contact = document.getElementById('contact');
+        if (!contact) return;
+        event.preventDefault();
+        contact.scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'instant'
+            : 'smooth',
+        });
+      });
+    </script>}
+  </body>
+</html>
