@@ -68,10 +68,8 @@ const ProjectList = () => (
           <div className="shrink-0">
             <a href={serviceUrl(slug)}>
               <img
-                className="h-[7.2rem] w-[7.2rem] hover:translate-y-1"
-                src={`/assets/images/service-${slug}.webp`}
-                srcSet={`/assets/images/service-${slug}-128.webp 128w, /assets/images/service-${slug}.webp 256w`}
-                sizes="115px"
+                className="h-[7.2rem] w-[7.2rem] p-4 hover:translate-y-1 md:p-2"
+                src={`/assets/icons/service-${slug}.svg`}
                 alt={name}
                 width={256}
                 height={256}

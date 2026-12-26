@@ -122,8 +122,8 @@ div:has(> .hero-carousel) {
 }
 
 @keyframes type-focus {
-  0%, 20.238%, 100% { transform: translateX(4%) scale(1); color: #ff751f; }
-  25%, 95.238% { transform: translateX(4%) scale(.61); color: #cbd5e1; }
+  0%, 20.238%, 100% { transform: translateX(var(--axis, 4%)) scale(1); color: #ff751f; }
+  25%, 95.238% { transform: translateX(var(--axis, 4%)) scale(var(--rest-scale, .61)); color: #cbd5e1; }
 }
 
 @keyframes type-caption {
@@ -146,6 +146,34 @@ div:has(> .hero-carousel) {
   75%, 95.238% { transform: translateY(0); }
 }
 
+@media (max-width: 767.98px) {
+  main > div:first-child:has(.hero-carousel) {
+    padding-bottom: 0;
+  }
+
+  div:has(> .hero-carousel),
+  .hero-carousel {
+    width: 100%;
+  }
+
+  .hero-carousel {
+    height: 240px;
+    padding-block: 15px 3px;
+    overflow: visible;
+  }
+
+  .hero-type {
+    --axis: 0%;
+    --rest-scale: .68;
+    height: 222px;
+  }
+
+  .hero-type li { height: 42px; }
+  .hero-type strong { font-size: min(12cqi, 36px); }
+  .hero-type p { left: 0; width: 100%; }
+  .hero-motion span { left: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-motion { display: none; }
   .hero-carousel { padding-bottom: 0; }
@@ -165,4 +193,9 @@ div:has(> .hero-carousel) {
     color: #ff751f;
   }
   .hero-type p { margin-top: 6px; font-size: 14px; }
+}
+
+@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
+  .hero-carousel { height: auto; padding-block: 16px 8px; }
+  .hero-type strong { font-size: 24px; }
 }

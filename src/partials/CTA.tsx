@@ -22,14 +22,12 @@ const CTA = () => (
       </div>
       <div className="flex w-full justify-end sm:w-5/12">
         <a
-          className="group flex w-4/5 cursor-pointer items-center justify-center rounded-full bg-slate-800 px-4 py-2 text-center focus-within:ring-2 focus-within:ring-[#FF751F]/50 hover:ring-2 hover:ring-[#FF751F]/50 focus-visible:outline-none"
+          className="flex w-4/5 items-center justify-center rounded-[10px] bg-gradient-to-br from-[#FF751F] to-[#FF9852] px-7 py-3 text-center text-sm font-medium text-slate-900 hover:from-[#F46A1B] hover:to-[#FF893D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF9852]"
           href="https://wa.me/40764804090"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span className="rounded-full bg-gradient-to-br from-[#FF751F] to-[#FF9852] px-3 py-1 text-sm font-medium text-slate-900 group-hover:from-[#F46A1B] group-hover:to-[#FF893D] group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[#FF9852]">
-            Contactează-ne pe WhatsApp
-          </span>
+          Contactează-ne pe WhatsApp
         </a>
       </div>
     </div>

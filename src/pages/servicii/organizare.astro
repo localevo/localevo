@@ -6,7 +6,6 @@ import { DigitalTools } from '@/partials/DigitalTools';
 import CollaborationSteps from '@/partials/CollaborationSteps.astro';
 import { CTA } from '@/partials/CTA';
 import Base from '@/templates/Base.astro';
-import { iconSources } from '@/utils/icons';
 
 const head = {
   title: 'Organizarea afacerilor mici | Localevo',
@@ -140,9 +139,7 @@ const benefits = [
             <li class="flex items-center gap-4">
               <img
                 class="h-[3.4rem] w-[3.4rem] shrink-0 lg:h-[4.25rem] lg:w-[4.25rem]"
-                src={`/assets/images/${icon}.webp`}
-                srcset={iconSources(icon)}
-                sizes="(min-width: 1024px) 68px, 54px"
+                src={`/assets/icons/${icon}.svg`}
                 width="256"
                 height="256"
                 alt=""

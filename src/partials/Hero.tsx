@@ -123,11 +123,9 @@ const Hero = () => (
           <a
             id="hero-contact"
             href="#contact"
-            className="group ml-1 flex shrink-0 cursor-pointer justify-end self-center rounded-full bg-slate-800 p-2 focus-within:ring-2 focus-within:ring-[#FF751F]/50 hover:ring-2 hover:ring-[#FF751F]/50 focus-visible:outline-none min-[360px]:ml-3 min-[360px]:px-4 md:!ml-0"
+            className="ml-1 flex h-9 shrink-0 items-center justify-center self-center whitespace-nowrap rounded-[10px] bg-gradient-to-br from-[#FF751F] to-[#FF9852] px-4 text-xs font-medium text-slate-900 hover:from-[#F46A1B] hover:to-[#FF893D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF9852] min-[360px]:ml-3 min-[360px]:px-7 min-[360px]:text-sm md:!ml-0"
           >
-            <span className="whitespace-nowrap rounded-full bg-gradient-to-br from-[#FF751F] to-[#FF9852] px-2 py-1 text-xs font-medium text-slate-900 group-hover:from-[#F46A1B] group-hover:to-[#FF893D] group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[#FF9852] min-[360px]:px-3 min-[360px]:text-sm">
-              Hai să discutăm!
-            </span>
+            Hai să discutăm!
           </a>
         </div>
       }
