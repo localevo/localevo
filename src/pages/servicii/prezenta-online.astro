@@ -1,6 +1,8 @@
 ---
 import { Section } from 'astro-boilerplate-components';
 
+import { DigitalTools } from '@/partials/DigitalTools';
+
 import CollaborationSteps from '@/partials/CollaborationSteps.astro';
 import { CTA } from '@/partials/CTA';
 import Base from '@/templates/Base.astro';
@@ -36,9 +38,9 @@ const pricing = [
 ];
 
 const head = {
-  title: 'Realizare website și prezență online în Hunedoara și Alba | Localevo',
+  title: 'Prezență online pentru afaceri locale | Localevo',
   description:
-    'Website-uri de prezentare, profiluri Google Business și soluții de comunicare online pentru afacerile mici din județele Hunedoara și Alba.',
+    'Realizăm site-uri de prezentare și configurăm profilul afacerii tale pe Google, ca să te găsească mai ușor clienții din Hunedoara și Alba.',
 };
 
 const toolRows = [
@@ -46,20 +48,20 @@ const toolRows = [
     {
       name: 'ThemeWagon',
       href: 'https://themewagon.com/',
-      logo: 'themewagon-logo.webp',
-      description: 'Teme și șabloane pentru realizarea website-urilor de prezentare.',
+      logo: 'themewagon-symbol.webp',
+      description: 'Alegi un model de site potrivit pentru afacerea ta.',
     },
     {
       name: 'GitHub',
       href: 'https://github.com/',
       logo: 'github-logo.svg',
-      description: 'Gestionarea codului și a actualizărilor website-ului.',
+      description: 'Poți reveni la o versiune anterioară după modificarea site-ului.',
     },
     {
       name: 'Cloudflare',
       href: 'https://www.cloudflare.com/',
       logo: 'cloudflare-mark-logo.svg',
-      description: 'Îmbunătățirea securității și performanței website-ului.',
+      description: 'Protejezi site-ul de atacuri și grăbești încărcarea paginilor.',
     },
   ],
   [
@@ -67,19 +69,19 @@ const toolRows = [
       name: 'ChatGPT',
       href: 'https://chatgpt.com/',
       logo: 'chatgpt-logo.svg',
-      description: 'Asistență în dezvoltarea website-urilor și redactarea conținutului.',
+      description: 'Redactezi texte care explică pe înțelesul clienților ce servicii oferi.',
     },
     {
       name: 'Google Business Profile',
       href: 'https://www.google.com/business/',
-      logo: 'google-business-profile-logo.svg',
-      description: 'Creșterea vizibilității afacerii în Google și Google Maps.',
+      logo: 'google-business-profile-symbol.svg',
+      description: 'Afișezi adresa, programul și numărul de telefon în Google Maps.',
     },
     {
       name: 'Google Search Console',
       href: 'https://search.google.com/search-console/',
-      logo: 'google-search-console-logo.webp',
-      description: 'Monitorizarea vizibilității website-ului în rezultatele căutărilor Google.',
+      logo: 'google-search-console-symbol.webp',
+      description: 'Vezi ce căutări pe Google aduc vizitatori pe site.',
     },
   ],
 ];
@@ -156,33 +158,7 @@ const benefits = [
     </Section>
     <Section>
       <h2 slot="title" class="text-white">Instrumente digitale pentru prezența online</h2>
-      <table class="mx-auto w-full max-w-[860px] table-fixed border-collapse">
-        <tbody>
-          {toolRows.map((row) => (
-            <tr class="h-56">
-              {row.map(({ name, href, logo, description }) => (
-                <td class="border-2 border-slate-700 p-3">
-                  <div class="flex min-h-[198px] flex-col gap-2 text-center md:justify-center">
-                    <a href={href} target="_blank" rel="noopener noreferrer">
-                      <img
-                        class="mx-auto h-[min(6rem,calc(24vw-1rem))] object-contain px-[14%] [color-scheme:dark]"
-                        src={`/assets/images/${logo}`}
-                        loading="lazy"
-                        alt={name}
-                        width="260"
-                        height="224"
-                      />
-                    </a>
-                    <p class="text-[13px] font-normal leading-[1.35] text-gray-300 [overflow-wrap:anywhere] md:min-h-[2.7em]">
-                      {description}
-                    </p>
-                  </div>
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <DigitalTools rows={toolRows} />
     </Section>
     <Section>
       <h2 slot="title" class="text-white">Servicii și tarife</h2>

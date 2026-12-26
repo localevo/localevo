@@ -1,0 +1,35 @@
+.digital-tools {
+  --symbol-size: 48px;
+}
+
+.digital-tools td {
+  padding: 12px 4px;
+  vertical-align: top;
+}
+
+.digital-tools a {
+  display: grid;
+  place-items: center;
+}
+
+.digital-tools img {
+  color-scheme: dark;
+  width: var(--symbol-size);
+  height: var(--symbol-size);
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.digital-tools p {
+  text-wrap: balance;
+}
+
+@media (min-width: 768px) {
+  .digital-tools {
+    --symbol-size: 64px;
+  }
+
+  .digital-tools td {
+    padding: 16px 12px;
+  }
+}

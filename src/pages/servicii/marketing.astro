@@ -1,15 +1,17 @@
 ---
 import { Section } from 'astro-boilerplate-components';
 
+import { DigitalTools } from '@/partials/DigitalTools';
+
 import CollaborationSteps from '@/partials/CollaborationSteps.astro';
 import { CTA } from '@/partials/CTA';
 import Base from '@/templates/Base.astro';
 import { iconSources } from '@/utils/icons';
 
 const head = {
-  title: 'Marketing și promovare pentru afaceri în Hunedoara și Alba | Localevo',
+  title: 'Marketing pentru afaceri locale | Localevo',
   description:
-    'Servicii de marketing, identitate vizuală, materiale publicitare și promovare locală, adaptate afacerilor mici din județele Hunedoara și Alba.',
+    'Creăm identitatea vizuală, materialele publicitare și postările afacerii tale. Gestionăm campanii de promovare pentru firme din Hunedoara și Alba.',
 };
 
 const toolRows = [
@@ -18,19 +20,19 @@ const toolRows = [
       name: 'Canva',
       href: 'https://www.canva.com/',
       logo: 'canva-logo.svg',
-      description: 'Realizarea materialelor grafice, identității vizuale și conținutului pentru rețelele sociale.',
+      description: 'Folosești culorile afacerii tale în afișe, pliante și postări.',
     },
     {
       name: 'CapCut',
       href: 'https://www.capcut.com/',
-      logo: 'capcut-logo.webp',
-      description: 'Realizarea și editarea materialelor video pentru promovarea afacerii.',
+      logo: 'capcut-symbol.webp',
+      description: 'Adaugi subtitrări și muzică în clipurile de prezentare a produselor.',
     },
     {
       name: 'Squoosh',
       href: 'https://squoosh.app/',
       logo: 'squoosh-logo.webp',
-      description: 'Optimizarea imaginilor pentru utilizarea în mediul online.',
+      description: 'Compari imaginea originală cu versiunea comprimată înainte să o publici.',
     },
   ],
   [
@@ -38,19 +40,19 @@ const toolRows = [
       name: 'Meta Business Suite',
       href: 'https://business.facebook.com/',
       logo: 'meta-business-suite-logo.webp',
-      description: 'Gestionarea paginilor Facebook și Instagram, programarea postărilor și monitorizarea rezultatelor.',
+      description: 'Programezi postări pe Facebook și Instagram și urmărești reacțiile publicului.',
     },
     {
       name: 'Mailchimp',
       href: 'https://mailchimp.com/',
       logo: 'mailchimp-logo.webp',
-      description: 'Crearea și gestionarea campaniilor de promovare prin e-mail.',
+      description: 'Trimiți oferte prin e-mail și vezi câți abonați le deschid.',
     },
     {
       name: 'Google Trends',
       href: 'https://trends.google.com/',
-      logo: 'google-trends-logo.webp',
-      description: 'Analiza tendințelor de căutare și identificarea intereselor publicului.',
+      logo: 'google-trends-symbol.webp',
+      description: 'Descoperi în ce perioade oamenii caută mai des produsele tale.',
     },
   ],
 ];
@@ -156,33 +158,7 @@ const benefits = [
     </Section>
     <Section>
       <h2 slot="title" class="text-white">Instrumente digitale pentru marketing</h2>
-      <table class="mx-auto w-full max-w-[860px] table-fixed border-collapse">
-        <tbody>
-          {toolRows.map((row) => (
-            <tr class="h-56">
-              {row.map(({ name, href, logo, description }) => (
-                <td class="border-2 border-slate-700 p-3">
-                  <div class="flex min-h-[198px] flex-col gap-2 text-center md:justify-center">
-                    <a href={href} target="_blank" rel="noopener noreferrer">
-                      <img
-                        class="mx-auto h-[min(6rem,calc(24vw-1rem))] object-contain px-[14%] [color-scheme:dark]"
-                        src={`/assets/images/${logo}`}
-                        loading="lazy"
-                        alt={name}
-                        width="260"
-                        height="224"
-                      />
-                    </a>
-                    <p class="text-[13px] font-normal leading-[1.35] text-gray-300 [overflow-wrap:anywhere] md:min-h-[2.7em]">
-                      {description}
-                    </p>
-                  </div>
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <DigitalTools rows={toolRows} />
     </Section>
     <Section>
       <h2 slot="title" class="text-white">Servicii și tarife</h2>

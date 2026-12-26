@@ -1,15 +1,17 @@
 ---
 import { Section } from 'astro-boilerplate-components';
 
+import { DigitalTools } from '@/partials/DigitalTools';
+
 import CollaborationSteps from '@/partials/CollaborationSteps.astro';
 import { CTA } from '@/partials/CTA';
 import Base from '@/templates/Base.astro';
 import { iconSources } from '@/utils/icons';
 
 const head = {
-  title: 'Organizare și eficientizare pentru afaceri în Hunedoara și Alba | Localevo',
+  title: 'Organizarea afacerilor mici | Localevo',
   description:
-    'Soluții de organizare pentru afaceri mici din Hunedoara și Alba: planificarea activităților, gestionarea documentelor și eficientizarea proceselor de lucru.',
+    'Organizăm arhiva digitală, configurăm evidența clienților și a stocurilor și stabilim proceduri de lucru pentru afaceri mici din Hunedoara și Alba.',
 };
 
 const toolRows = [
@@ -17,40 +19,40 @@ const toolRows = [
     {
       name: 'Trello',
       href: 'https://trello.com/',
-      logo: 'trello-logo-dark.svg',
-      description: 'Organizarea sarcinilor și monitorizarea proiectelor.',
+      logo: 'trello-symbol.svg',
+      description: 'Stabilești cine se ocupă de fiecare sarcină și urmărești progresul.',
     },
     {
       name: 'Notion',
       href: 'https://www.notion.com/',
       logo: 'notion-logo.webp',
-      description: 'Structurarea informațiilor și a procedurilor interne.',
+      description: 'Aduni într-un singur loc procedurile și notițele utile echipei.',
     },
     {
       name: 'Google Drive',
       href: 'https://drive.google.com/',
-      logo: 'google-drive-logo.webp',
-      description: 'Centralizarea și organizarea documentelor.',
+      logo: 'google-drive-symbol.webp',
+      description: 'Păstrezi fișierele în dosare și alegi cine le poate modifica.',
     },
   ],
   [
     {
       name: 'Google Sheets',
       href: 'https://sheets.google.com/',
-      logo: 'google-sheets-logo.webp',
-      description: 'Realizarea evidențelor și monitorizarea activităților.',
+      logo: 'google-sheets-symbol.webp',
+      description: 'Urmărești încasările și cheltuielile într-un tabel actualizat împreună cu echipa.',
     },
     {
       name: 'Google Calendar',
       href: 'https://calendar.google.com/',
-      logo: 'google-calendar-logo.webp',
-      description: 'Planificarea activităților, întâlnirilor și termenelor.',
+      logo: 'google-calendar-symbol.webp',
+      description: 'Trimiți invitații la întâlniri și setezi alerte pentru termenele importante.',
     },
     {
       name: 'Google Forms',
       href: 'https://forms.google.com/',
-      logo: 'google-forms-logo.webp',
-      description: 'Colectarea structurată a informațiilor.',
+      logo: 'google-forms-symbol.webp',
+      description: 'Afli cât de mulțumiți sunt clienții prin chestionare online.',
     },
   ],
 ];
@@ -156,33 +158,7 @@ const benefits = [
     </Section>
     <Section>
       <h2 slot="title" class="text-white">Instrumente digitale pentru organizare</h2>
-      <table class="mx-auto w-full max-w-[860px] table-fixed border-collapse">
-        <tbody>
-          {toolRows.map((row) => (
-            <tr class="h-56">
-              {row.map(({ name, href, logo, description }) => (
-                <td class="border-2 border-slate-700 p-3">
-                  <div class="flex min-h-[198px] flex-col gap-2 text-center md:justify-center">
-                    <a href={href} target="_blank" rel="noopener noreferrer">
-                      <img
-                        class="mx-auto h-[min(6rem,calc(24vw-1rem))] object-contain px-[14%] [color-scheme:dark]"
-                        src={`/assets/images/${logo}`}
-                        loading="lazy"
-                        alt={name}
-                        width="260"
-                        height="224"
-                      />
-                    </a>
-                    <p class="text-[13px] font-normal leading-[1.35] text-gray-300 [overflow-wrap:anywhere] md:min-h-[2.7em]">
-                      {description}
-                    </p>
-                  </div>
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <DigitalTools rows={toolRows} />
     </Section>
     <Section>
       <h2 slot="title" class="text-white">Servicii și tarife</h2>

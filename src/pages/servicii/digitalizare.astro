@@ -1,15 +1,17 @@
 ---
 import { Section } from 'astro-boilerplate-components';
 
+import { DigitalTools } from '@/partials/DigitalTools';
+
 import CollaborationSteps from '@/partials/CollaborationSteps.astro';
 import { CTA } from '@/partials/CTA';
 import Base from '@/templates/Base.astro';
 import { iconSources } from '@/utils/icons';
 
 const head = {
-  title: 'Digitalizare și automatizare pentru afaceri în Hunedoara și Alba | Localevo',
+  title: 'Digitalizare pentru afaceri locale | Localevo',
   description:
-    'Soluții de digitalizare pentru afaceri mici din Hunedoara și Alba: programări online, automatizarea sarcinilor și implementarea aplicațiilor digitale.',
+    'Configurăm programări online, facturare prin RO e-Factura și formulare de comenzi. Conectăm aplicațiile și automatizăm sarcinile repetitive.',
 };
 
 const toolRows = [
@@ -17,40 +19,40 @@ const toolRows = [
     {
       name: 'Setmore',
       href: 'https://www.setmore.com/',
-      logo: 'setmore-logo-white.svg',
-      description: 'Digitalizarea programărilor și notificarea automată a clienților.',
+      logo: 'setmore-symbol.svg',
+      description: 'Clienții aleg o oră liberă și primesc automat confirmarea programării.',
     },
     {
       name: 'Oblio',
       href: 'https://www.oblio.eu/',
-      logo: 'oblio-logo-white.webp',
-      description: 'Digitalizarea facturării și a documentelor comerciale.',
+      logo: 'oblio-symbol.webp',
+      description: 'Emiți facturi și le transmiți prin sistemul RO e-Factura.',
     },
     {
       name: 'Make',
       href: 'https://www.make.com/',
-      logo: 'make-logo.webp',
-      description: 'Integrarea aplicațiilor și automatizarea sarcinilor repetitive.',
+      logo: 'make-symbol.webp',
+      description: 'Transferi automat datele din fiecare comandă în aplicația de facturare.',
     },
   ],
   [
     {
       name: 'AppSheet',
       href: 'https://about.appsheet.com/',
-      logo: 'appsheet-logo.webp',
-      description: 'Dezvoltarea aplicațiilor interne fără programare.',
+      logo: 'appsheet-symbol.webp',
+      description: 'Creezi o aplicație pentru inventar pornind de la un tabel.',
     },
     {
       name: 'Smallpdf',
       href: 'https://smallpdf.com/',
       logo: 'smallpdf-logo.webp',
-      description: 'Conversia, editarea și gestionarea documentelor PDF.',
+      description: 'Reunești mai multe documente într-un PDF ușor de trimis.',
     },
     {
       name: 'Jotform',
       href: 'https://www.jotform.com/',
-      logo: 'jotform-logo.png',
-      description: 'Digitalizarea formularelor, solicitărilor și comenzilor prin fluxuri automatizate.',
+      logo: 'jotform-symbol.webp',
+      description: 'Primești comenzile clienților prin formulare adaptate produselor pe care le vinzi.',
     },
   ],
 ];
@@ -155,33 +157,7 @@ const benefits = [
     </Section>
     <Section>
       <h2 slot="title" class="text-white">Instrumente digitale pentru digitalizare</h2>
-      <table class="mx-auto w-full max-w-[860px] table-fixed border-collapse">
-        <tbody>
-          {toolRows.map((row) => (
-            <tr class="h-56">
-              {row.map(({ name, href, logo, description }) => (
-                <td class="border-2 border-slate-700 p-3">
-                  <div class="flex min-h-[198px] flex-col gap-2 text-center md:justify-center">
-                    <a href={href} target="_blank" rel="noopener noreferrer">
-                      <img
-                        class="mx-auto h-[min(6rem,calc(24vw-1rem))] object-contain px-[14%] [color-scheme:dark]"
-                        src={`/assets/images/${logo}`}
-                        loading="lazy"
-                        alt={name}
-                        width="260"
-                        height="224"
-                      />
-                    </a>
-                    <p class="text-[13px] font-normal leading-[1.35] text-gray-300 [overflow-wrap:anywhere] md:min-h-[2.7em]">
-                      {description}
-                    </p>
-                  </div>
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <DigitalTools rows={toolRows} />
     </Section>
     <Section>
       <h2 slot="title" class="text-white">Servicii și tarife</h2>
