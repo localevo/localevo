@@ -1,0 +1,168 @@
+div:has(> .hero-carousel) {
+  max-width: 100%;
+}
+
+.hero-carousel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 256px;
+  max-width: 100%;
+  height: 320px;
+  padding-bottom: 17px;
+  overflow: clip;
+  container-type: inline-size;
+  font-family: inherit;
+}
+
+.hero-type {
+  position: relative;
+  width: 100%;
+  height: 244px;
+  /* Four stages, each with a 2.72s hold and a 0.64s transition. */
+  --duration: 13.44s;
+  --cycle: var(--duration) cubic-bezier(.45, 0, .2, 1) infinite;
+}
+
+.hero-motion,
+.hero-motion input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.hero-motion input {
+  opacity: 0;
+}
+
+.hero-motion:has(:focus-visible) {
+  outline: 2px solid #ff751f;
+  outline-offset: -2px;
+}
+
+.hero-motion span {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 4%;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.hero-motion input:focus-visible:not(:checked) + span,
+.hero-motion input:focus-visible:checked ~ span:last-child {
+  display: block;
+}
+
+.hero-motion:has(:checked) ~ ol :is(li, strong, p) {
+  animation-play-state: paused;
+}
+
+.hero-type ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-type li {
+  position: relative;
+  height: 50px;
+  --offset: 0;
+}
+
+/* Each following line makes room for the current explanation. */
+.hero-type li:nth-child(2) {
+  --offset: .75;
+  animation: type-second var(--cycle);
+}
+
+.hero-type li:nth-child(3) {
+  --offset: .5;
+  animation: type-third var(--cycle);
+}
+
+.hero-type li:nth-child(4) {
+  --offset: .25;
+  animation: type-fourth var(--cycle);
+}
+
+.hero-type strong {
+  display: block;
+  font-family: inherit;
+  font-style: normal;
+  font-size: 13.4cqi;
+  font-weight: 800;
+  line-height: 44px;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+  transform-origin: left center;
+  animation: type-focus var(--cycle);
+}
+
+.hero-type p {
+  position: absolute;
+  top: 47px;
+  left: 4%;
+  width: 96%;
+  margin: 0;
+  color: #d1d5db;
+  font-size: 15px;
+  line-height: 1.4;
+  text-wrap: balance;
+  animation: type-caption var(--cycle);
+}
+
+.hero-type strong,
+.hero-type p {
+  animation-delay: calc(-1 * var(--duration) * var(--offset));
+}
+
+@keyframes type-focus {
+  0%, 20.238%, 100% { transform: translateX(4%) scale(1); color: #ff751f; }
+  25%, 95.238% { transform: translateX(4%) scale(.61); color: #cbd5e1; }
+}
+
+@keyframes type-caption {
+  0%, 19.286%, 100% { opacity: 1; transform: translateY(0); }
+  20.714%, 98.095% { opacity: 0; transform: translateY(3px); }
+}
+
+@keyframes type-second {
+  0%, 20.238%, 100% { transform: translateY(54px); }
+  25%, 95.238% { transform: translateY(0); }
+}
+
+@keyframes type-third {
+  0%, 45.238%, 100% { transform: translateY(54px); }
+  50%, 95.238% { transform: translateY(0); }
+}
+
+@keyframes type-fourth {
+  0%, 70.238%, 100% { transform: translateY(54px); }
+  75%, 95.238% { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-motion { display: none; }
+  .hero-carousel { padding-bottom: 0; }
+  .hero-type { height: auto; }
+  .hero-type ol { display: grid; gap: 10px; }
+  .hero-type ol li:nth-child(n),
+  .hero-type ol li strong,
+  .hero-type ol li p {
+    position: static;
+    height: auto;
+    width: 100%;
+    animation: none;
+  }
+  .hero-type strong {
+    font-size: 21px;
+    line-height: 1.25;
+    color: #ff751f;
+  }
+  .hero-type p { margin-top: 6px; font-size: 14px; }
+}

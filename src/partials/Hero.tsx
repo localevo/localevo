@@ -1,26 +1,22 @@
-import './HeroCube.css';
+import './HeroType.css';
 
 import { HeroAvatar, Section } from 'astro-boilerplate-components';
 
 const steps = [
   {
-    number: '01',
-    title: 'Discutăm',
+    title: 'Discutăm.',
     description: 'Înțelegem afacerea și nevoile tale.',
   },
   {
-    number: '02',
-    title: 'Planificăm',
+    title: 'Planificăm.',
     description: 'Stabilim împreună soluțiile potrivite.',
   },
   {
-    number: '03',
-    title: 'Implementăm',
+    title: 'Implementăm.',
     description: 'Transformăm soluțiile în rezultate concrete.',
   },
   {
-    number: '04',
-    title: 'Oferim suport',
+    title: 'Oferim suport.',
     description: 'Rămânem alături de afacerea ta.',
   },
 ];
@@ -58,54 +54,17 @@ const Hero = () => (
       }
       avatar={
         <div className="hero-carousel">
-          <div className="hero-carousel-stage">
-            <ol
-              className="hero-carousel-panels"
-              aria-label="Pașii colaborării"
-              role="list"
-            >
-              {steps.map(({ number, title, description }) => (
-                <li className="hero-carousel-panel" key={number}>
-                  <div className="hero-carousel-volume" aria-hidden="true">
-                    <span className="hero-carousel-edge--top" />
-                    <span className="hero-carousel-edge--right" />
-                    <span className="hero-carousel-edge--bottom" />
-                    <span className="hero-carousel-edge--left" />
-                    <span className="hero-carousel-layer" />
-                    <span className="hero-carousel-layer" />
-                    <span className="hero-carousel-layer" />
-                    <span className="hero-carousel-layer" />
-                  </div>
-                  <div className="hero-carousel-face rounded-md bg-slate-800 p-3">
-                    <div className="hero-carousel-content">
-                      <img
-                        className="hero-carousel-icon"
-                        src={`/assets/images/hero-step-${number}.webp`}
-                        srcSet={`/assets/images/hero-step-${number}-96.webp 96w, /assets/images/hero-step-${number}.webp 228w`}
-                        sizes="76px"
-                        alt=""
-                        width={256}
-                        height={256}
-                      />
-                      <strong className="font-semibold">{title}</strong>
-                      <p className="font-normal text-gray-300">{description}</p>
-                      <div
-                        className="hero-carousel-progress"
-                        aria-hidden="true"
-                      >
-                        {steps.map((step) => (
-                          <span
-                            className={
-                              step.number === number
-                                ? 'is-current'
-                                : 'bg-slate-700'
-                            }
-                            key={step.number}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
+          <div className="hero-type">
+            <label className="hero-motion">
+              <input type="checkbox" aria-label="Animația etapelor este oprită" />
+              <span aria-hidden="true">Spațiu · Oprește animația</span>
+              <span aria-hidden="true">Spațiu · Reia animația</span>
+            </label>
+            <ol aria-label="Pașii colaborării" role="list">
+              {steps.map(({ title, description }) => (
+                <li key={title}>
+                  <strong>{title}</strong>
+                  <p>{description}</p>
                 </li>
               ))}
             </ol>
