@@ -2,6 +2,8 @@ import './HeroType.css';
 
 import { HeroAvatar, Section } from 'astro-boilerplate-components';
 
+import { ContactButton } from './ContactButton';
+
 const steps = [
   {
     title: 'Discutăm.',
@@ -120,13 +122,7 @@ const Hero = () => (
               />
             </a>
           </div>
-          <a
-            id="hero-contact"
-            href="#contact"
-            className="ml-1 flex h-9 shrink-0 items-center justify-center self-center whitespace-nowrap rounded-[10px] bg-gradient-to-br from-[#FF751F] to-[#FF9852] px-4 text-xs font-medium text-slate-900 hover:from-[#F46A1B] hover:to-[#FF893D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF9852] min-[360px]:ml-3 min-[360px]:px-7 min-[360px]:text-sm md:!ml-0"
-          >
-            Hai să discutăm!
-          </a>
+          <ContactButton inHero />
         </div>
       }
     />

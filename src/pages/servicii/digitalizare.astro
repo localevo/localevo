@@ -4,6 +4,7 @@ import { Section } from 'astro-boilerplate-components';
 import { DigitalTools } from '@/partials/DigitalTools';
 
 import CollaborationSteps from '@/partials/CollaborationSteps.astro';
+import { ContactButton } from '@/partials/ContactButton';
 import { CTA } from '@/partials/CTA';
 import Base from '@/templates/Base.astro';
 
@@ -122,15 +123,8 @@ const benefits = [
               Implementăm soluții adaptate afacerilor mici din județele Hunedoara și Alba, pentru <span class="font-semibold">gestionarea programărilor, documentelor și informațiilor</span>, fără a complica modul în care lucrezi.
             </p>
           </div>
-          <div class="mt-3 flex justify-start">
-            <a
-              href="#contact"
-              class="group flex shrink-0 cursor-pointer justify-end self-center rounded-full bg-slate-800 p-2 focus-within:ring-2 focus-within:ring-[#FF751F]/50 hover:ring-2 hover:ring-[#FF751F]/50 focus-visible:outline-none min-[360px]:px-4"
-            >
-              <span class="whitespace-nowrap rounded-full bg-gradient-to-br from-[#FF751F] to-[#FF9852] px-2 py-1 text-xs font-medium text-slate-900 group-hover:from-[#F46A1B] group-hover:to-[#FF893D] group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[#FF9852] min-[360px]:px-3 min-[360px]:text-sm">
-                Hai să discutăm!
-              </span>
-            </a>
+          <div class="mt-3 flex h-10 justify-start min-[360px]:h-11">
+            <ContactButton />
           </div>
         </div>
         <ul class="space-y-[1.7rem]" aria-label="Beneficii">
