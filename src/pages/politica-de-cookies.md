@@ -123,4 +123,4 @@ Versiunea actualizată va fi disponibilă permanent pe website-ul localevo.ro.
 
 Pentru întrebări privind utilizarea cookie-urilor și a tehnologiilor similare, ne puteți contacta la adresa **contact@localevo.ro**.
 
-**Ultima actualizare:** [data publicării]
+**Ultima actualizare:** 28.12.2026

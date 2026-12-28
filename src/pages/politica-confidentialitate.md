@@ -199,4 +199,4 @@ Prezenta Politică de confidențialitate poate fi actualizată în funcție de m
 
 Versiunea actualizată va fi disponibilă permanent pe website-ul localevo.ro.
 
-**Ultima actualizare:** [data publicării]
+**Ultima actualizare:** 28.12.2026
